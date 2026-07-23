@@ -1,13 +1,32 @@
-# Interactive Learning Lab
+# Interactive Notes
 
-Designový prototyp interaktivního zápisu z matematiky. První ukázka kombinuje krátký výklad lineární funkce s živým grafem, který uživatel ovládá pomocí koeficientů `a` a `b`.
+Vývojový repozitář pro interaktivní zápisy z matematiky a fyziky.
 
-## Spuštění
+## Veřejná ukázka
 
-Projekt nevyžaduje instalaci balíčků.
+Aktuální prodejní prototyp je publikovaný na:
 
-1. Otevřete soubor `index.html` v prohlížeči, nebo
-2. spusťte lokální server:
+**https://vojtechsteidl.eu/interactive-notes/**
+
+Obsahuje:
+
+- přepínání mezi matematikou a fyzikou,
+- interaktivní vizualizaci určitého integrálu,
+- animaci šikmého vrhu,
+- srovnání bezplatného PDF a placené interaktivní verze,
+- měkký paywall,
+- předobjednávkový formulář přes e-mail.
+
+## Repozitáře
+
+- `Lakomec8/Interactive_notes` — vývoj a testování komponent,
+- `Lakomec8/vojtechsteidl.github.io/interactive-notes/` — veřejná produkční stránka.
+
+## Původní prototyp
+
+Původní ukázka lineární funkce v tomto repozitáři používá čisté HTML, CSS a JavaScript bez instalace balíčků.
+
+Lokální spuštění:
 
 ```bash
 python -m http.server 8000
@@ -15,12 +34,6 @@ python -m http.server 8000
 
 Potom otevřete `http://localhost:8000`.
 
-## Soubory
+## Další technický krok
 
-- `index.html` — struktura lekce
-- `styles.css` — responzivní design
-- `app.js` — kreslení grafu a interakce
-
-## Další krok
-
-Převést ukázku do Astro + MDX, aby šlo interaktivní komponentu vkládat mezi odstavce ve více lekcích a znovu používat.
+Převést interaktivní prvky do samostatných znovupoužitelných komponent a následně na Astro + MDX. Tím půjde skládat nové lekce z textu, vzorců, vizualizací, úloh a paywall bloků bez kopírování celé stránky.
