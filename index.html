@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Ukázka interaktivního zápisu z matematiky – lineární funkce." />
+  <title>Interaktivní zápis — Lineární funkce</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Interaktivní zápis – úvod">
+      <span class="brand-mark">ƒ</span>
+      <span>Interaktivní zápis</span>
+    </a>
+    <span class="status"><span class="status-dot"></span> Prototyp lekce</span>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="eyebrow">Matematika · Funkce</div>
+      <h1>Lineární funkce, kterou můžeš měnit</h1>
+      <p class="lead">
+        Místo statického obrázku si uprav koeficienty a sleduj, jak se přímka okamžitě promění.
+        Výklad, vzorec a experiment jsou součástí jednoho zápisu.
+      </p>
+    </section>
+
+    <section class="lesson-grid" aria-label="Interaktivní lekce">
+      <article class="lesson-copy">
+        <div class="section-number">01</div>
+        <h2>Co určuje tvar přímky?</h2>
+        <p>
+          Lineární funkci zapisujeme ve tvaru <strong>y = ax + b</strong>.
+          Koeficient <strong>a</strong> určuje sklon přímky a <strong>b</strong> místo, kde přímka protne osu y.
+        </p>
+
+        <div class="formula-card" aria-label="Aktuální předpis funkce">
+          <span class="formula-label">Aktuální funkce</span>
+          <div class="formula" id="formula">y = 1.0x + 0.0</div>
+        </div>
+
+        <div class="insight" id="insight">
+          Přímka roste a prochází počátkem souřadnic.
+        </div>
+
+        <div class="micro-task">
+          <span class="micro-task-label">Zkus</span>
+          Nastav <strong>a</strong> na zápornou hodnotu. Jak se změní směr přímky?
+        </div>
+      </article>
+
+      <article class="interactive-card">
+        <div class="card-heading">
+          <div>
+            <span class="card-kicker">Živý graf</span>
+            <h2>Experimentuj s funkcí</h2>
+          </div>
+          <button class="icon-button" id="replay" type="button" title="Přehrát animaci znovu" aria-label="Přehrát animaci znovu">
+            ↻
+          </button>
+        </div>
+
+        <div class="graph-wrap">
+          <canvas id="graph" aria-label="Graf lineární funkce"></canvas>
+          <div class="graph-badge" id="pointBadge">Průsečík s osou y: 0.0</div>
+        </div>
+
+        <div class="controls">
+          <label class="control" for="slope">
+            <span class="control-head">
+              <span>Sklon <strong>a</strong></span>
+              <output id="slopeValue">1.0</output>
+            </span>
+            <input id="slope" type="range" min="-4" max="4" value="1" step="0.1" />
+            <span class="range-labels"><span>−4</span><span>0</span><span>4</span></span>
+          </label>
+
+          <label class="control" for="intercept">
+            <span class="control-head">
+              <span>Posun <strong>b</strong></span>
+              <output id="interceptValue">0.0</output>
+            </span>
+            <input id="intercept" type="range" min="-5" max="5" value="0" step="0.1" />
+            <span class="range-labels"><span>−5</span><span>0</span><span>5</span></span>
+          </label>
+        </div>
+
+        <div class="presets" aria-label="Rychlé příklady">
+          <button type="button" data-a="1" data-b="0" class="preset active">Základní</button>
+          <button type="button" data-a="-1.5" data-b="2" class="preset">Klesající</button>
+          <button type="button" data-a="0" data-b="3" class="preset">Konstantní</button>
+          <button type="button" data-a="3" data-b="-2" class="preset">Strmá</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="next-block">
+      <div>
+        <span class="section-number">02</span>
+        <h2>Co z toho vzniká?</h2>
+      </div>
+      <p>
+        Tento prvek lze vložit mezi běžné odstavce stejně jako obrázek. Stejným způsobem mohou později fungovat derivace,
+        vektory, elektrická pole nebo 3D model atomu.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <span>Interaktivní učebnice · designový prototyp</span>
+    <span>Bez registrace · funguje v prohlížeči</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
